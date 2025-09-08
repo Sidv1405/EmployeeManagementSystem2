@@ -1,4 +1,4 @@
-package com.sidv.ems2.dto.response;
+package com.sidv.ems2.dto.response.department;
 
 import lombok.Data;
 

@@ -1,4 +1,4 @@
-package com.sidv.ems2.dto.request;
+package com.sidv.ems2.dto.request.department;
 
 import jakarta.validation.constraints.Size;
 import lombok.Data;

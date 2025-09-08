@@ -1,5 +1,7 @@
 -- V1__Initial_Schema.sql
 
+CREATE SCHEMA IF NOT EXISTS employee_management_2;
+
 CREATE TABLE department
 (
     id          UUID PRIMARY KEY,

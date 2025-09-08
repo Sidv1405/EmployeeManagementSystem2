@@ -1,11 +1,11 @@
 package com.sidv.ems2.controller;
 
-import com.sidv.ems2.dto.request.CreateDepartmentRequest;
-import com.sidv.ems2.dto.request.UpdateDepartmentRequest;
-import com.sidv.ems2.dto.response.DepartmentResponse;
+import com.sidv.ems2.dto.request.department.CreateDepartmentRequest;
+import com.sidv.ems2.dto.request.department.UpdateDepartmentRequest;
+import com.sidv.ems2.dto.response.department.DepartmentResponse;
 import com.sidv.ems2.service.DepartmentService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -16,14 +16,10 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/departments")
+@RequiredArgsConstructor
 public class DepartmentController {
 
     private final DepartmentService departmentService;
-
-    @Autowired
-    public DepartmentController(DepartmentService departmentService) {
-        this.departmentService = departmentService;
-    }
 
     @PostMapping
     public ResponseEntity<DepartmentResponse> createDepartment(@Valid @RequestBody CreateDepartmentRequest request) {

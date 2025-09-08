@@ -1,8 +1,8 @@
 package com.sidv.ems2.service;
 
-import com.sidv.ems2.dto.request.CreateDepartmentRequest;
-import com.sidv.ems2.dto.request.UpdateDepartmentRequest;
-import com.sidv.ems2.dto.response.DepartmentResponse;
+import com.sidv.ems2.dto.request.department.CreateDepartmentRequest;
+import com.sidv.ems2.dto.request.department.UpdateDepartmentRequest;
+import com.sidv.ems2.dto.response.department.DepartmentResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -14,6 +14,8 @@ public interface DepartmentService {
     Page<DepartmentResponse> findAllDepartments(Pageable pageable);
 
     DepartmentResponse findDepartmentById(UUID id);
+
+    DepartmentResponse findDepartmentByName(String departmentName);
 
     DepartmentResponse updateDepartment(UUID id, UpdateDepartmentRequest request);
 

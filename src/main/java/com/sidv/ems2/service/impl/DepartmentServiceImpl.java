@@ -1,8 +1,8 @@
 package com.sidv.ems2.service.impl;
 
-import com.sidv.ems2.dto.request.CreateDepartmentRequest;
-import com.sidv.ems2.dto.request.UpdateDepartmentRequest;
-import com.sidv.ems2.dto.response.DepartmentResponse;
+import com.sidv.ems2.dto.request.department.CreateDepartmentRequest;
+import com.sidv.ems2.dto.request.department.UpdateDepartmentRequest;
+import com.sidv.ems2.dto.response.department.DepartmentResponse;
 import com.sidv.ems2.entity.Department;
 import com.sidv.ems2.exception.ResourceNotFoundException;
 import com.sidv.ems2.repository.DepartmentRepository;
@@ -44,6 +44,13 @@ public class DepartmentServiceImpl implements DepartmentService {
     @Transactional(readOnly = true)
     public DepartmentResponse findDepartmentById(UUID id) {
         Department department = findDepartmentEntityById(id);
+        return toResponse(department);
+    }
+
+    @Override
+    public DepartmentResponse findDepartmentByName(String departmentName) {
+        Department department = departmentRepository.findByName(departmentName)
+                .orElseThrow(() -> new ResourceNotFoundException("Department not found with name: " + departmentName));
         return toResponse(department);
     }
 
